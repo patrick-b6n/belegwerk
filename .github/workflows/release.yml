@@ -24,7 +24,13 @@ jobs:
   release:
     name: Build & Release (windows-latest)
     # workflow_dispatch works on any branch; releases only from main.
-    if: github.ref == 'refs/heads/main'
+    # A push whose head commit message contains `[skip release]` creates no
+    # release; only the head commit of the push is checked. Like any newer
+    # push it still supersedes a running release (concurrency, head check),
+    # so pending commits ship with the next release.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      !contains(github.event.head_commit.message, '[skip release]')
     runs-on: windows-latest
     timeout-minutes: 60
     permissions:
