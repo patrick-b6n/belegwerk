@@ -4,7 +4,9 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 6 * * 0,3" # Sunday and Wednesday 06:00
+      timezone: Europe/Berlin
     groups:
       npm-minor-patch:
         update-types:
@@ -14,7 +16,9 @@ updates:
   - package-ecosystem: cargo
     directory: /src-tauri
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 6 * * 0,3" # Sunday and Wednesday 06:00
+      timezone: Europe/Berlin
     groups:
       cargo-minor-patch:
         update-types:
@@ -24,7 +28,9 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 6 * * 0,3" # Sunday and Wednesday 06:00
+      timezone: Europe/Berlin
     groups:
       actions-minor-patch:
         update-types:
