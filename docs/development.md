@@ -57,9 +57,12 @@ GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) on
 `windows-latest` for every pull request: format check, lint, typecheck, tests,
 a check that the migrations match the schema (`pnpm db:generate` produces no
 changes), and `pnpm tauri build --no-bundle`. The built `.exe` is kept for 7
-days as a run artifact for trying it out.
+days as a run artifact for trying it out. To save time, CI builds without LTO,
+so this `.exe` is larger than the released one and not identical to it.
 
-CI does not run again on `main`. Instead, every push starts
+On `main`, CI only runs to fill the Cargo cache for pull requests: when the Rust
+dependencies or the workflow change, and twice a week because GitHub deletes
+caches that were not used for 7 days. For releases, every push starts
 [`.github/workflows/release.yml`](../.github/workflows/release.yml) and
 creates a release: the same checks (including migrations), a version from the
 current UTC time (strictly greater than the last release tag, otherwise that

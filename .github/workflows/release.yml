@@ -79,8 +79,7 @@ jobs:
         if: steps.head.outputs.current == 'true'
         uses: dtolnay/rust-toolchain@stable
 
-      # Saves main's cache (ci.yml no longer runs on main). Same key as
-      # ci.yml, so PR runs restore it.
+      # Own cache: ci.yml builds without LTO and uses a different one.
       - name: Cargo-Cache
         if: steps.head.outputs.current == 'true'
         uses: Swatinem/rust-cache@v2
