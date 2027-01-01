@@ -7,7 +7,7 @@
 | Windows             | 10/11 (the app is built for Windows only)                                                               |
 | Node.js             | ≥ 26 (`engines` in `package.json`)                                                                      |
 | pnpm                | 12, exact version via `packageManager` in `package.json` (e.g. with `corepack enable`)                  |
-| Rust                | stable, at least 1.90 (`rust-version` in `src-tauri/Cargo.toml`), MSVC toolchain                        |
+| Rust                | stable, at least 1.94 (`rust-version` in `src-tauri/Cargo.toml`), MSVC toolchain                        |
 | WebView2 Runtime    | see [Installation](handbuch.md#installation)                                                            |
 | Tauri prerequisites | Microsoft C++ Build Tools, see [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#windows) |
 
