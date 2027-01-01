@@ -9,6 +9,17 @@ updates:
       timezone: Europe/Berlin
     groups:
       npm-minor-patch:
+        exclude-patterns:
+          - "@tauri-apps/*"
+        update-types:
+          - minor
+          - patch
+      # Separate PR: `tauri build` requires the npm packages and the Rust
+      # crates on the same minor version, so these usually need a matching
+      # src-tauri/Cargo.lock update before CI passes.
+      npm-tauri:
+        patterns:
+          - "@tauri-apps/*"
         update-types:
           - minor
           - patch
